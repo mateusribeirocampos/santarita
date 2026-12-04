@@ -21,7 +21,7 @@ const ProtectedRoute = ({ children, requireRole }: ProtectedRouteProps) => {
     return <Navigate to="/login" replace />;
   }
 
-  if (requireRole && user?.role !== requireRole && user?.role !== 'admin') {
+  if (requireRole && user?.role !== requireRole && user?.role !== 'ADMIN') {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">

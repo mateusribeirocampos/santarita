@@ -21,9 +21,7 @@ const NewsDetail = () => {
 
       try {
         setLoading(true);
-        console.log('🔍 [NewsDetail] Buscando notícia com ID:', id);
         const newsData = await apiService.getNewsById(id);
-        console.log('✅ [NewsDetail] Notícia carregada:', newsData);
         setNews(newsData);
         setError(null);
       } catch (err) {
@@ -103,7 +101,7 @@ const NewsDetail = () => {
               className="w-full h-full object-cover"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
-                target.src = '/assets/igreja.png';
+                target.src = '/assets/igreja.webp';
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/50 to-transparent" />

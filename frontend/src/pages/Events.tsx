@@ -1,6 +1,7 @@
 import { Calendar, Users, Music, Loader2, AlertCircle, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useEvents } from '../hooks/useEvents';
+import { downloadCalendar } from '../utils/ics';
 import { getSafeImageUrlWithFallback } from '../utils/imageUtils';
 
 const Events = () => {
@@ -69,12 +70,13 @@ const Events = () => {
                 <div className="md:flex">
                   <div className="md:flex-shrink-0">
                     <img
+                      loading="lazy"
                       className="h-48 w-full object-cover md:w-48"
                       src={getSafeImageUrlWithFallback(event.image)}
                       alt={event.title}
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;
-                        target.src = '/assets/igreja.png';
+                        target.src = '/assets/igreja.webp';
                       }}
                     />
                   </div>
@@ -115,7 +117,12 @@ const Events = () => {
 
       {/* Calendar Download */}
       <div className="mt-12 text-center">
-        <button className="inline-flex items-center border border-line text-ink px-6 py-3 hover:border-wine hover:text-wine transition-colors">
+        <button
+          type="button"
+          onClick={() => downloadCalendar(events)}
+          disabled={events.length === 0}
+          className="inline-flex items-center border border-line text-ink px-6 py-3 hover:border-wine hover:text-wine transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
           <Calendar className="h-5 w-5 mr-2" strokeWidth={1.5} />
           Baixar calendário completo
         </button>

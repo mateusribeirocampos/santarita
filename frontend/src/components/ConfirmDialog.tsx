@@ -24,7 +24,7 @@ const ConfirmDialog = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-ink/60 overflow-y-auto h-full w-full z-50">
+    <div role="dialog" aria-modal="true" aria-label={title} className="fixed inset-0 bg-ink/60 overflow-y-auto h-full w-full z-50">
       <div className="relative top-20 mx-auto p-5 border border-line w-11/12 md:w-1/3 bg-parchment">
         <div className="flex justify-between items-center mb-4">
           <div className="flex items-center">
@@ -33,6 +33,7 @@ const ConfirmDialog = ({
           </div>
           <button
             onClick={onCancel}
+            aria-label="Fechar"
             className="text-ink-soft hover:text-ink"
             disabled={loading}
           >

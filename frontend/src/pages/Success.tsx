@@ -19,7 +19,7 @@ const Success = () => {
     if (sessionId) {
       // Verificar os detalhes da sessão no backend
       const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
-      fetch(`${API_BASE_URL}/api/checkout-session?sessionId=${sessionId}`)
+      fetch(`${API_BASE_URL}/api/checkout-session?sessionId=${encodeURIComponent(sessionId)}`)
         .then(res => {
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           return res.json();
@@ -30,7 +30,7 @@ const Success = () => {
         })
         .catch(error => {
           console.error('Erro ao buscar sessão:', error);
-          setSessionInfo({ id: sessionId });
+          setSessionInfo(null);
           setLoading(false);
         });
     } else {
@@ -74,6 +74,8 @@ const Success = () => {
     );
   }
 
+  const isPaid = sessionInfo.payment_status === 'paid';
+
   const formatAmount = (amount: number | undefined, currency: string | undefined) => {
     if (!amount) return 'N/A';
     const value = amount / 100; // Stripe returns in cents
@@ -86,9 +88,13 @@ const Success = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12 text-center">
       <div className="border border-line p-8">
-        <h1 className="font-serif text-3xl font-semibold text-wine mb-4">Pagamento realizado com sucesso</h1>
+        <h1 className="font-serif text-3xl font-semibold text-wine mb-4">
+          {isPaid ? 'Pagamento realizado com sucesso' : 'Pagamento ainda não confirmado'}
+        </h1>
         <p className="text-ink-soft mb-6">
-          Obrigado por seu dízimo. Sua contribuição é muito importante para nossa comunidade.
+          {isPaid
+            ? 'Obrigado por seu dízimo. Sua contribuição é muito importante para nossa comunidade.'
+            : 'Ainda não recebemos a confirmação do pagamento. Verifique com seu banco antes de tentar novamente.'}
         </p>
 
         <div className="bg-parchment-dim border border-line p-6 mb-6">
@@ -110,16 +116,12 @@ const Success = () => {
               <div className="flex justify-between">
                 <span>Status:</span>
                 <span className="font-semibold capitalize">
-                  {sessionInfo.payment_status === 'paid' ? 'Pago' : sessionInfo.payment_status}
+                  {isPaid ? 'Pago' : 'Não confirmado'}
                 </span>
               </div>
             )}
           </div>
         </div>
-
-        <p className="text-sm text-ink-soft mb-6">
-          Um email de confirmação será enviado para você em breve.
-        </p>
 
         <Link
           to="/"

@@ -49,6 +49,9 @@ export interface ApiNews {
   };
 }
 
+export type EventPayload = Partial<Omit<ApiEvent, 'id' | 'category' | 'author'>>;
+export type NewsPayload = Partial<Omit<ApiNews, 'id' | 'category' | 'author'>>;
+
 export interface NewsResponse {
   news: ApiNews[];
   pagination: {
@@ -64,7 +67,6 @@ export interface NewsResponse {
 class ApiService {
   private async request<T>(endpoint: string, options?: RequestInit): Promise<T> {
     const url = `${API_BASE_URL}${endpoint}`;
-    console.log(`📡 [ApiService] Fazendo request para: ${url}`);
     
     try {
       // Adicionar headers de autenticação automaticamente quando disponível
@@ -79,7 +81,6 @@ class ApiService {
         ...options,
       });
       
-      console.log(`📊 [ApiService] Status da resposta: ${response.status}`);
       
       if (!response.ok) {
         const errorText = await response.text();
@@ -104,7 +105,6 @@ class ApiService {
       }
 
       const data = await response.json();
-      console.log(`✅ [ApiService] Dados recebidos:`, data);
       return data;
     } catch (error) {
       console.error('❌ [ApiService] Request falhou:', { endpoint, error });
@@ -134,14 +134,14 @@ class ApiService {
     return this.request<ApiEvent>(`/api/events/${id}`);
   }
 
-  async createEvent(eventData: any): Promise<{ success: boolean; message: string; data: ApiEvent }> {
+  async createEvent(eventData: EventPayload): Promise<{ success: boolean; message: string; data: ApiEvent }> {
     return this.request(`/api/events`, {
       method: 'POST',
       body: JSON.stringify(eventData),
     });
   }
 
-  async updateEvent(id: string, eventData: any): Promise<{ success: boolean; message: string; data: ApiEvent }> {
+  async updateEvent(id: string, eventData: EventPayload): Promise<{ success: boolean; message: string; data: ApiEvent }> {
     return this.request(`/api/events/${id}`, {
       method: 'PUT',
       body: JSON.stringify(eventData),
@@ -180,14 +180,14 @@ class ApiService {
     return this.request<ApiNews>(`/api/news/${id}`);
   }
 
-  async createNews(newsData: any): Promise<{ success: boolean; message: string; data: ApiNews }> {
+  async createNews(newsData: NewsPayload): Promise<{ success: boolean; message: string; data: ApiNews }> {
     return this.request(`/api/news`, {
       method: 'POST',
       body: JSON.stringify(newsData),
     });
   }
 
-  async updateNews(id: string, newsData: any): Promise<{ success: boolean; message: string; data: ApiNews }> {
+  async updateNews(id: string, newsData: NewsPayload): Promise<{ success: boolean; message: string; data: ApiNews }> {
     return this.request(`/api/news/${id}`, {
       method: 'PUT',
       body: JSON.stringify(newsData),
@@ -197,6 +197,13 @@ class ApiService {
   async deleteNews(id: string): Promise<void> {
     return this.request(`/api/news/${id}`, {
       method: 'DELETE',
+    });
+  }
+
+  async subscribeNewsletter(email: string): Promise<void> {
+    await this.request('/api/newsletter', {
+      method: 'POST',
+      body: JSON.stringify({ email }),
     });
   }
 

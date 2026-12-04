@@ -76,12 +76,12 @@ export const getSafeImageUrl = (url: string | undefined | null): string => {
 /**
  * Obtém uma URL de imagem segura com fallback
  * @param url - URL da imagem principal
- * @param fallback - URL de fallback (padrão: /assets/igreja.png)
+ * @param fallback - URL de fallback (padrão: /assets/igreja.webp)
  * @returns URL sanitizada ou fallback
  */
 export const getSafeImageUrlWithFallback = (
   url: string | undefined | null, 
-  fallback: string = '/assets/igreja.png'
+  fallback: string = '/assets/igreja.webp'
 ): string => {
   const safeUrl = getSafeImageUrl(url);
   return safeUrl || getSafeImageUrl(fallback) || '';

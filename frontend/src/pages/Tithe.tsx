@@ -146,7 +146,7 @@ const Donate = () => {
         <div className="space-y-4">
           <div className="p-4 border border-line">
             <h3 className="font-medium mb-2 text-ink">Por Pix</h3>
-            <img src="assets/qrcode-pix.png" alt="Pix payment option" />
+            <img src="/assets/qrcode-pix.png" alt="Pix payment option" />
           </div>
           <div className="p-4 border border-line">
             <h3 className="font-medium mb-2 text-ink">Em pessoa</h3>

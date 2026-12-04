@@ -1,5 +1,6 @@
 import { Scroll, BookOpen, Church } from "lucide-react";
 import { timelineData, priestsData } from "../data/churchData";
+import { parishContact } from "../data/parish";
 import { getSafeImageUrlWithFallback } from '../utils/imageUtils';
 
 const ChurchSR = () => {
@@ -46,6 +47,7 @@ const ChurchSR = () => {
               >
                 <div className="flex-1">
                   <img
+                    loading="lazy"
                     src={getSafeImageUrlWithFallback(event.image)}
                     alt={event.title}
                     className="w-full h-64 object-cover border border-line"
@@ -87,9 +89,12 @@ const ChurchSR = () => {
           Quer contribuir para a história da nossa paróquia? <br />
           Compartilhe suas memórias e fotos conosco.
         </p>
-        <button className="border border-ink text-ink px-6 py-3 hover:bg-ink hover:text-parchment transition-colors">
+        <a
+          href={`mailto:${parishContact.email}?subject=Nossa história`}
+          className="inline-block border border-ink text-ink px-6 py-3 hover:bg-ink hover:text-parchment transition-colors"
+        >
           Compartilhe nossa história
-        </button>
+        </a>
       </div>
     </div>
   );

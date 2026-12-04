@@ -1,10 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { apiService, ApiNews } from '../services/api';
 import { News, UseNewsReturn } from '../types';
 
 // Função para converter ApiNews para News
 const transformApiNews = (apiNews: ApiNews): News => {
-  console.log('🔄 [transformApiNews] Transformando:', apiNews);
   const transformed = {
     id: apiNews.id,
     title: apiNews.title,
@@ -20,7 +19,6 @@ const transformApiNews = (apiNews: ApiNews): News => {
     }) : undefined,
     category: apiNews.category
   };
-  console.log('✅ [transformApiNews] Resultado:', transformed);
   return transformed;
 };
 
@@ -36,22 +34,19 @@ export function useNews(params?: {
   const [error, setError] = useState<string | null>(null);
   const [pagination, setPagination] = useState<UseNewsReturn['pagination']>(null);
 
-  const fetchNews = async () => {
-    console.log('🔍 [useNews] Iniciando fetchNews com params:', params);
-    try {
+  const { category, published, page, limit, search } = params ?? {};
+
+  const fetchNews = useCallback(async () => {
+        try {
       setLoading(true);
       setError(null);
       
-      console.log('📡 [useNews] Chamando apiService.getNews...');
-      const response = await apiService.getNews(params);
-      console.log('✅ [useNews] Resposta da API recebida:', response);
+      const response = await apiService.getNews({ category, published, page, limit, search });
       
       const transformedNews = response.news.map(transformApiNews);
-      console.log('🔄 [useNews] Dados transformados:', transformedNews);
       
       setNews(transformedNews);
       setPagination(response.pagination);
-      console.log('✅ [useNews] Estado atualizado com sucesso');
     } catch (err) {
       console.error('❌ [useNews] Erro ao carregar notícias:', err);
       console.error('❌ [useNews] Detalhes do erro:', {
@@ -63,13 +58,12 @@ export function useNews(params?: {
       setPagination(null);
     } finally {
       setLoading(false);
-      console.log('🏁 [useNews] fetchNews finalizado');
     }
-  };
+  }, [category, published, page, limit, search]);
 
   useEffect(() => {
     fetchNews();
-  }, [params?.category, params?.published, params?.page, params?.limit, params?.search]);
+  }, [fetchNews]);
 
   return {
     news,

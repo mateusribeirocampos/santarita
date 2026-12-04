@@ -90,7 +90,6 @@ const NewsForm = ({ isOpen, onClose, onSave, news }: NewsFormProps) => {
         publishedAt,
       };
       
-      console.log('📰 [NewsForm] Enviando dados:', newsData);
 
       if (news) {
         // Update existing news
@@ -131,6 +130,7 @@ const NewsForm = ({ isOpen, onClose, onSave, news }: NewsFormProps) => {
           </h3>
           <button
             onClick={onClose}
+            aria-label="Fechar"
             className="text-ink-soft hover:text-ink"
           >
             <X className="h-6 w-6" />

@@ -16,25 +16,25 @@ export const timelineData: TimelineEvent[] = [
     year: "2014",
     title: "Fundação",
     description: "A Igreja foi criada para servir a crescente comunidade católica da região.",
-    image: "assets/bairrosantarita.jpg",
+    image: "/assets/bairrosantarita.webp",
   },
   {
     year: "2016",
     title: "Construção da Igreja",
     description: "A construção de nossa bela igreja começou, financiada por generosas doações da comunidade.",
-    image: "assets/IgrejaConstrucao.jpg",
+    image: "/assets/IgrejaConstrucao.webp",
   },
   {
     year: "2018",
     title: "Centro Comunitário",
     description: "O centro comunitário da paróquia foi construído para acomodar as crescentes atividades e programas comunitários.",
-    image: "assets/Frente.png",
+    image: "/assets/Frente.webp",
   },
   {
     year: "2023",
     title: "Jubileu de Ouro",
     description: "Celebração de 50 anos de fé, comunidade e serviço.",
-    image: "assets/igreja.png",
+    image: "/assets/igreja.webp",
   },
 ];
 

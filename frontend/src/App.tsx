@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "./components/ScrollToTop.tsx";
 import Navbar from "./components/Navbar";
@@ -13,17 +14,23 @@ import Success from "./pages/Success.tsx";
 import "./index.css";
 import EventDetail from "./pages/EventDetail.tsx";
 import NewsDetail from "./pages/NewsDetail.tsx";
-import Admin from "./pages/Admin";
-import Login from "./pages/Login";
+import NotFound from "./pages/NotFound";
+import { PageTitle } from "./components/PageTitle";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { AuthProvider } from "./contexts/AuthContext";
+
+// Área administrativa só é baixada quando acessada
+const Admin = lazy(() => import("./pages/Admin"));
+const Login = lazy(() => import("./pages/Login"));
 
 function App() {
   return (
     <AuthProvider>
-      <Router future={{ v7_relativeSplatPath: true, v7_startTransition: true }}>
+      <Router>
         <ScrollToTop />
+        <PageTitle />
         <div className="min-h-screen flex flex-col bg-stone-50">
+          <Suspense fallback={<p className="p-12 text-center text-ink-soft">Carregando...</p>}>
           <Routes>
             {/* Login route (no navbar/footer) */}
             <Route path="/login" element={<Login />} />
@@ -51,12 +58,14 @@ function App() {
                     <Route path="/santa-rita" element={<SantaRita />} />
                     <Route path="/tithe" element={<Tithe />} />
                     <Route path="/success" element={<Success />} />
+                    <Route path="*" element={<NotFound />} />
                   </Routes>
                 </main>
                 <Footer />
               </>
             } />
           </Routes>
+          </Suspense>
         </div>
       </Router>
     </AuthProvider>

@@ -21,7 +21,7 @@ const EventDetail = () => {
         
         // Sanitizar URL da imagem
         const sanitizeImageUrl = (url: string | undefined): string => {
-          if (!url) return '/assets/igreja.png'; // fallback
+          if (!url) return '/assets/igreja.webp'; // fallback
           
           // Permitir URLs relativas seguras
           if (url.startsWith('/uploads/') || url.startsWith('/assets/')) {
@@ -34,7 +34,7 @@ const EventDetail = () => {
           }
           
           // Se for URL externa não autorizada, usar fallback
-          return '/assets/igreja.png';
+          return '/assets/igreja.webp';
         };
 
         const transformedEvent: Event = {
@@ -81,7 +81,7 @@ const EventDetail = () => {
     return (
       <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8 text-center">
         <h1 className="font-serif text-2xl font-semibold text-ink mb-4">Evento não encontrado</h1>
-        <Link to="/eventos" className="text-wine hover:underline inline-flex items-center">
+        <Link to="/events" className="text-wine hover:underline inline-flex items-center">
           <ArrowLeft className="h-4 w-4 mr-2" />
           Voltar para eventos
         </Link>
@@ -91,7 +91,7 @@ const EventDetail = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-      <Link to="/eventos" className="text-wine hover:underline inline-flex items-center mb-6">
+      <Link to="/events" className="text-wine hover:underline inline-flex items-center mb-6">
         <ArrowLeft className="h-4 w-4 mr-2" />
         Voltar para eventos
       </Link>
