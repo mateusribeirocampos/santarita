@@ -48,7 +48,13 @@
     "typescript": "^5.9.2"
   },
   "overrides": {
-    "qs": "6.16.0",
-    "deepmerge-ts": "8.0.2"
+    "qs": "6.17.1",
+    "deepmerge-ts": "8.0.2",
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
+    "nodemon": {
+      "minimatch": "11.0.10"
+    }
   }
 }
