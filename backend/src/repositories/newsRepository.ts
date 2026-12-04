@@ -1,7 +1,6 @@
-import { PrismaClient, News as PrismaNews } from '@prisma/client';
+import { News as PrismaNews } from '@prisma/client';
+import { prisma } from '@/utils/prisma';
 import { News, NewsCreateInput, NewsUpdateInput, NewsFilters, PaginationResponse } from '@/types';
-
-const prisma = new PrismaClient();
 
 type NewsWithRelations = PrismaNews & {
   category: { id: string; name: string; description: string | null; };

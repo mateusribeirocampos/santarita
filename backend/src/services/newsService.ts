@@ -8,6 +8,13 @@ import {
 import { NotFoundError, ValidationError } from '@/utils/errors';
 import { Validator } from '@/utils/validation';
 
+const NEWS_LIMITS = { title: 300, summary: 2000, content: 90000, image: 2000, categoryId: 50 };
+
+const validateNewsTypes = (data: object): void => {
+  Validator.validateStrings(data, NEWS_LIMITS);
+  Validator.validateBooleans(data, ['isPublished']);
+};
+
 type NewsWithRelations = Awaited<ReturnType<typeof newsRepository.findById>>;
 
 export class NewsService {
@@ -71,6 +78,7 @@ export class NewsService {
       } = newsData;
 
       // Validations
+      validateNewsTypes(newsData);
       Validator.validateRequired({ title, summary, content, categoryId });
       Validator.validateUUID(categoryId, 'categoryId');
       Validator.validateUUID(authorId, 'authorId');
@@ -122,6 +130,8 @@ export class NewsService {
       if (!existingNews) {
         throw new NotFoundError('Notícia');
       }
+
+      validateNewsTypes(newsData);
 
       const updateData: any = {};
 

@@ -4,6 +4,11 @@ import he from 'he';
 import { handleError, ValidationError } from '@/utils/errors';
 import { successResponse } from '@/utils/response';
 import { StripeCheckoutRequest, StripeCheckoutResponse } from '@/types';
+import { recordStripeEvent } from '@/services/donationService';
+import { resolveReturnOrigin } from '@/utils/origins';
+
+const MIN_DONATION_CENTS = 100; // R$ 1,00
+const MAX_DONATION_CENTS = 1_000_000; // R$ 10.000,00
 
 export class StripeController {
   private stripe: Stripe | null;
@@ -43,11 +48,17 @@ export class StripeController {
         throw new ValidationError('Amount and donationType are required');
       }
 
-      const amountInCents = Math.round(parseFloat(String(amount)) * 100);
-      
-      if (isNaN(amountInCents) || amountInCents <= 0) {
-        throw new ValidationError('Invalid amount value');
+      const amountInCents = Math.round(Number(amount) * 100);
+
+      if (!Number.isFinite(amountInCents) || amountInCents < MIN_DONATION_CENTS || amountInCents > MAX_DONATION_CENTS) {
+        throw new ValidationError('O valor deve estar entre R$ 1,00 e R$ 10.000,00');
       }
+
+      if (donationType !== 'once' && donationType !== 'monthly') {
+        throw new ValidationError('donationType must be once or monthly');
+      }
+
+      const returnOrigin = resolveReturnOrigin(req.headers.origin);
 
       const session = await this.stripe.checkout.sessions.create({
         payment_method_types: ['card'],
@@ -66,8 +77,8 @@ export class StripeController {
           },
         ],
         mode: donationType === 'monthly' ? 'subscription' : 'payment',
-        success_url: `${req.headers.origin}/success?session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${req.headers.origin}/tithe`,
+        success_url: `${returnOrigin}/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${returnOrigin}/tithe`,
       });
 
       const response: StripeCheckoutResponse = { id: session.id };
@@ -130,20 +141,8 @@ export class StripeController {
         return;
       }
       
-      switch (event.type) {
-        case 'checkout.session.completed':
-          const session = event.data.object as Stripe.Checkout.Session;
-          console.log(`Pagamento bem-sucedido: ${session.id}`);
-          break;
-          
-        case 'invoice.paid':
-          const invoice = event.data.object as Stripe.Invoice;
-          console.log(`Fatura paga: ${invoice.id}`);
-          break;
-          
-        default:
-          console.log(`Evento não tratado: ${event.type}`);
-      }
+      // Falha ao gravar responde 500, e o Stripe reenvia o evento
+      await recordStripeEvent(event);
       
       res.json({ received: true });
     } catch (error: any) {

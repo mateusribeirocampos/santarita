@@ -1,10 +1,8 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/utils/prisma';
 import { UnauthorizedError, ForbiddenError } from '@/utils/errors';
 import { User } from '@/types';
-
-const prisma = new PrismaClient();
 
 interface JWTPayload {
   userId: string;

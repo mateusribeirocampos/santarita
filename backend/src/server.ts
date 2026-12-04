@@ -1,7 +1,5 @@
 import app from './app';
-import { PrismaClient } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/utils/prisma';
 const PORT = process.env.PORT || 3001;
 
 const connectDatabase = async (retries = 5, delayMs = 5000): Promise<void> => {
