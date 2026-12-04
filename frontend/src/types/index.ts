@@ -24,6 +24,7 @@ export interface News {
   image?: string;
   date?: string; // Para compatibilidade com mock data
   publishedAt?: string; // Para dados da API
+  isPublished?: boolean;
   category?: {
     id: string;
     name: string;

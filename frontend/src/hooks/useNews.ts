@@ -12,6 +12,7 @@ const transformApiNews = (apiNews: ApiNews): News => {
     content: apiNews.content,
     image: apiNews.image,
     publishedAt: apiNews.publishedAt,
+    isPublished: apiNews.isPublished,
     date: apiNews.publishedAt ? new Date(apiNews.publishedAt).toLocaleDateString('pt-BR', {
       day: '2-digit',
       month: 'long',
@@ -25,7 +26,7 @@ const transformApiNews = (apiNews: ApiNews): News => {
 
 export function useNews(params?: {
   category?: string;
-  published?: boolean;
+  published?: boolean | 'all';
   page?: number;
   limit?: number;
   search?: string;

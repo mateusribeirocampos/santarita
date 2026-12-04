@@ -35,6 +35,7 @@ export class NewsRepository {
     } else if (published === 'false' || published === false) {
       where.isPublished = false;
     }
+    // published = 'all': sem filtro (somente editores, validado no controller)
 
     if (category) {
       where.category = { name: category };

@@ -38,7 +38,7 @@ const NewsForm = ({ isOpen, onClose, onSave, news }: NewsFormProps) => {
         content: news.content || '',
         image: news.image || '',
         categoryId: typeof news.category === 'object' ? news.category?.id || '' : '',
-        isPublished: true,
+        isPublished: news.isPublished ?? true,
         publishedAt: news.publishedAt ? new Date(news.publishedAt).toISOString().split('T')[0] : ''
       });
     } else {

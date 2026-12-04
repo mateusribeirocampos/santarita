@@ -98,6 +98,11 @@ class ApiService {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
 
+      // DELETE responde 204 sem corpo
+      if (response.status === 204) {
+        return undefined as T;
+      }
+
       const data = await response.json();
       console.log(`✅ [ApiService] Dados recebidos:`, data);
       return data;
@@ -152,7 +157,7 @@ class ApiService {
   // News API
   async getNews(params?: {
     category?: string;
-    published?: boolean;
+    published?: boolean | 'all';
     page?: number;
     limit?: number;
     search?: string;

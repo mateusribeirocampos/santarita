@@ -14,7 +14,7 @@ const Admin = () => {
   const { user, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<'events' | 'news'>('events');
   const { events, loading: eventsLoading, refetch: refetchEvents } = useEvents({ active: true });
-  const { news, loading: newsLoading, refetch: refetchNews } = useNews({ published: false }); // Show all news in admin
+  const { news, loading: newsLoading, refetch: refetchNews } = useNews({ published: 'all', limit: 100 }); // Publicadas e rascunhos
   
   // Form states
   const [showEventForm, setShowEventForm] = useState(false);
@@ -262,7 +262,12 @@ const Admin = () => {
                             />
                           </div>
                           <div className="ml-4">
-                            <div className="text-sm font-medium text-ink">{newsItem.title}</div>
+                            <div className="text-sm font-medium text-ink">
+                              {newsItem.title}
+                              {newsItem.isPublished === false && (
+                                <span className="ml-2 text-xs text-gold">Rascunho</span>
+                              )}
+                            </div>
                             <div className="text-sm text-ink-soft">{newsItem.summary}</div>
                             <div className="text-xs text-wine">
                               {typeof newsItem.category === 'string'
@@ -335,7 +340,7 @@ const Admin = () => {
               <div className="ml-5 w-0 flex-1">
                 <dl>
                   <dt className="text-sm font-medium text-ink-soft truncate">Notícias Publicadas</dt>
-                  <dd className="font-serif text-lg font-medium text-ink">{news.length}</dd>
+                  <dd className="font-serif text-lg font-medium text-ink">{news.filter((item) => item.isPublished).length}</dd>
                 </dl>
               </div>
             </div>

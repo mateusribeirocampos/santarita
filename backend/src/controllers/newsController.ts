@@ -1,13 +1,21 @@
 import { Request, Response } from 'express';
 import newsService from '@/services/newsService';
-import { handleError } from '@/utils/errors';
+import { handleError, NotFoundError, UnauthorizedError, ForbiddenError } from '@/utils/errors';
 import { successResponse, createdResponse } from '@/utils/response';
 import { NewsCreateInput, NewsUpdateInput, NewsFilters } from '@/types';
+
+const canSeeDrafts = (req: Request): boolean =>
+  req.user?.role === 'ADMIN' || req.user?.role === 'EDITOR';
 
 export class NewsController {
   async getAllNews(req: Request, res: Response): Promise<void> {
     try {
       const { category, published, page, limit, search } = req.query;
+
+      // Qualquer valor diferente de "true" pode expor rascunhos
+      if (published !== undefined && published !== 'true' && !canSeeDrafts(req)) {
+        throw req.user ? new ForbiddenError() : new UnauthorizedError();
+      }
       
       const filters: NewsFilters & { page?: number; limit?: number } = {
         category: category as string,
@@ -30,6 +38,11 @@ export class NewsController {
     try {
       const { id } = req.params;
       const news = await newsService.getNewsById(id);
+
+      const isPublic = news.isPublished && !!news.publishedAt && news.publishedAt <= new Date();
+      if (!isPublic && !canSeeDrafts(req)) {
+        throw new NotFoundError('Notícia');
+      }
 
       res.json(news);
     } catch (error: any) {

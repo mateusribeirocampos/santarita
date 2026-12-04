@@ -61,7 +61,15 @@ app.use(cors({
 }));
 
 // Serve static upload files
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+// Somente imagens são servidas, e o navegador não pode adivinhar outro tipo
+app.use('/uploads', (req: Request, res: Response, next: NextFunction) => {
+  if (!/\.(jpe?g|png|gif|webp)$/i.test(req.path)) {
+    res.status(404).end();
+    return;
+  }
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  next();
+}, express.static(path.join(__dirname, '../uploads')));
 
 // API Routes
 app.use('/api/auth', authRoutes);
