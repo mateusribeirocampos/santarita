@@ -6,9 +6,6 @@ interface SessionInfo {
   payment_status?: string;
   amount_total?: number;
   currency?: string;
-  customer_details?: {
-    email?: string;
-  };
 }
 
 const Success = () => {
@@ -115,12 +112,6 @@ const Success = () => {
                 <span className="font-semibold capitalize">
                   {sessionInfo.payment_status === 'paid' ? 'Pago' : sessionInfo.payment_status}
                 </span>
-              </div>
-            )}
-            {sessionInfo.customer_details?.email && (
-              <div className="flex justify-between">
-                <span>Email:</span>
-                <span>{sessionInfo.customer_details.email}</span>
               </div>
             )}
           </div>

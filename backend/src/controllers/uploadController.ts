@@ -4,6 +4,7 @@ import path from 'path';
 import fs from 'fs';
 import { handleError, ValidationError } from '@/utils/errors';
 import { successResponse } from '@/utils/response';
+import { detectImageExtension } from '@/utils/imageSignature';
 
 export class UploadController {
   private uploadDir: string;
@@ -50,7 +51,10 @@ export class UploadController {
 
       // Com memoryStorage, gerar filename manualmente
       const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
-      const ext = path.extname(req.file.originalname);
+      const ext = detectImageExtension(req.file.buffer);
+      if (!ext) {
+        throw new ValidationError('Formato não suportado. Envie JPG, PNG, GIF ou WEBP');
+      }
       const filename = 'image-' + uniqueSuffix + ext;
       
       // Para memoryStorage, salvar o arquivo no disco manualmente

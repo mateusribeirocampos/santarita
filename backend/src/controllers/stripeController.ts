@@ -97,7 +97,6 @@ export class StripeController {
         payment_status: session.payment_status,
         amount_total: session.amount_total,
         currency: session.currency,
-        customer_details: session.customer_details,
       });
     } catch (error: any) {
       handleError(error, res);

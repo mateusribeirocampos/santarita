@@ -129,14 +129,6 @@ const Login = () => {
               )}
             </button>
           </div>
-
-          <div className="text-center">
-            <div className="text-sm text-ink-soft bg-parchment-dim border border-line p-4">
-              <p className="font-medium text-ink mb-2">Credenciais de demonstração:</p>
-              <p><strong>Admin:</strong> admin@santarita.com / admin123</p>
-              <p><strong>Editor:</strong> padre@santarita.com / padre123</p>
-            </div>
-          </div>
         </form>
       </div>
     </div>

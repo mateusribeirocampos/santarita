@@ -112,3 +112,30 @@ export const editorMiddleware = (
     });
   }
 };
+
+// Identifica o usuário em rotas públicas, sem exigir autenticação.
+// Token ausente ou inválido segue como visitante anônimo.
+export const optionalAuthMiddleware = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  const authHeader = req.headers.authorization;
+
+  if (authHeader?.startsWith('Bearer ') && process.env.JWT_SECRET) {
+    try {
+      const decoded = jwt.verify(authHeader.split(' ')[1], process.env.JWT_SECRET, { algorithms: ['HS256'] }) as JWTPayload;
+      if (typeof decoded.userId === 'string' && decoded.userId) {
+        const user = await prisma.user.findUnique({
+          where: { id: decoded.userId, isActive: true },
+          select: { id: true, name: true, email: true, role: true, isActive: true, createdAt: true, updatedAt: true }
+        });
+        if (user) req.user = user;
+      }
+    } catch (error: any) {
+      console.warn('Token ignorado em rota pública:', error.message);
+    }
+  }
+
+  next();
+};

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import uploadController from '@/controllers/uploadController';
-import { authMiddleware } from '@/middlewares/auth';
+import { authMiddleware, editorMiddleware } from '@/middlewares/auth';
 import { crudRateLimiter } from '@/middlewares/rateLimiter';
 
 const router = Router();
@@ -9,12 +9,13 @@ const router = Router();
 router.post('/image', 
   crudRateLimiter, 
   authMiddleware, 
+  editorMiddleware, 
   uploadController.getUploadMiddleware(), 
   uploadController.uploadImage.bind(uploadController)
 );
 
 // Endpoint para deletar imagem
-router.delete('/image/:filename', crudRateLimiter, authMiddleware, uploadController.deleteImage.bind(uploadController));
+router.delete('/image/:filename', crudRateLimiter, authMiddleware, editorMiddleware, uploadController.deleteImage.bind(uploadController));
 
 // Middleware para tratar erros do multer
 router.use(uploadController.handleMulterError);
