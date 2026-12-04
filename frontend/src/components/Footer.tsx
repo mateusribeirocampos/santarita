@@ -1,4 +1,5 @@
 import { Mail, Phone, MapPin, Heart } from 'lucide-react';
+import { parishContact, weeklySchedule, monthlyCelebration } from '../data/parish';
 
 const Footer = () => {
   return (
@@ -10,15 +11,15 @@ const Footer = () => {
             <div className="space-y-3 text-sm">
               <div className="flex items-center">
                 <Phone className="h-4 w-4 mr-2 text-gold" strokeWidth={1.5} />
-                <span>(35) 3441-0000</span>
+                <span>{parishContact.phone}</span>
               </div>
               <div className="flex items-center">
                 <Mail className="h-4 w-4 mr-2 text-gold" strokeWidth={1.5} />
-                <a href="mailto:contact@santarita.church" className="hover:text-gold">contact@santarita.br</a>
+                <a href={`mailto:${parishContact.email}`} className="hover:text-gold">{parishContact.email}</a>
               </div>
               <div className="flex items-center">
                 <MapPin className="h-4 w-4 mr-2 text-gold" strokeWidth={1.5} />
-                <span>Rua Santa Rita, 81, Ouro Fino, Minas Gerais, 37570-000</span>
+                <span>{parishContact.address}</span>
               </div>
             </div>
           </div>
@@ -26,8 +27,8 @@ const Footer = () => {
           <div>
             <h3 className="font-serif text-lg font-semibold text-parchment mb-4">Horário da Missa</h3>
             <ul className="space-y-2 text-sm">
-              <li>Domingo: 10:00 h</li>
-              <li>Dia 22 de cada mês: 19:00 h</li>
+              <li>Domingo: {weeklySchedule.sunday.map((mass) => mass.time).join(', ')}</li>
+              <li>{monthlyCelebration.day}: {monthlyCelebration.time}</li>
             </ul>
           </div>
 
@@ -44,6 +45,7 @@ const Footer = () => {
           <p>
             {new Date().getFullYear()} &copy; Igreja Santa Rita de Cássia.<br />
             Todos os direitos reservados.<br />
+            Projeto de portfólio: contatos fictícios.<br />
             <span className="inline-flex items-center justify-center gap-1">
               Desenvolvido com
               <Heart className="h-4 w-4 mx-1.5 inline-block align-middle hover:fill-wine cursor-pointer transition-colors duration-300" strokeWidth={1.5} />

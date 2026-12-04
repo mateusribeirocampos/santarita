@@ -1,9 +1,19 @@
 import { Calendar, Clock, Heart, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { parishContact, officeHours } from "../data/parish";
 
 const Home = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsModalOpen(false);
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isModalOpen]);
 
   return (
     <div className="space-y-12">
@@ -11,7 +21,7 @@ const Home = () => {
       <div
         className="relative h-[500px] bg-cover bg-center"
         style={{
-          backgroundImage: 'url("assets/igreja.png")',
+          backgroundImage: 'url("/assets/igreja.webp")',
         }}
       >
         <div className="absolute inset-0 bg-ink/60 flex items-center justify-center">
@@ -81,12 +91,14 @@ const Home = () => {
 
       {/* Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 bg-ink/60 flex items-center justify-center p-4 z-50">
+        <div role="dialog" aria-modal="true" aria-label="Mensagem do padre" className="fixed inset-0 bg-ink/60 flex items-center justify-center p-4 z-50">
           <div className="bg-parchment border border-line p-8 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-start mb-6">
               <h3 className="font-serif text-2xl font-semibold text-wine">Mensagem Completa do Padre</h3>
               <button
                 onClick={() => setIsModalOpen(false)}
+                aria-label="Fechar mensagem"
+                autoFocus
                 className="text-ink-soft hover:text-ink"
               >
                 <X className="h-6 w-6" />
@@ -108,9 +120,9 @@ const Home = () => {
                   Horários de Atendimento
                 </h4>
                 <ul className="space-y-2 text-ink-soft">
-                  <li>Segunda a Sexta: 14h às 17h</li>
-                  <li>Sábado: 9h às 11h</li>
-                  <li>Domingo: Após as missas</li>
+                  {officeHours.map((hours) => (
+                    <li key={hours}>{hours}</li>
+                  ))}
                 </ul>
               </div>
 
@@ -120,9 +132,8 @@ const Home = () => {
                 </h4>
                 <div className="text-ink-soft">
                   <p>Secretaria Paroquial:</p>
-                  <p>Telefone: (11) 4002-8922</p>
-                  <p>WhatsApp: (11) 98765-4321</p>
-                  <p>Email: contato@igrejasantarita.com</p>
+                  <p>Telefone: {parishContact.phone}</p>
+                  <p>Email: {parishContact.email}</p>
                 </div>
               </div>
             </div>

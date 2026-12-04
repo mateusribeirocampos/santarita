@@ -37,9 +37,7 @@ const EventForm = ({ isOpen, onClose, onSave, event }: EventFormProps) => {
       // Fetch the original event data to get the ISO date
       const fetchEventData = async () => {
         try {
-          console.log('🔄 [EventForm] Buscando dados do evento:', event.id);
           const apiEvent = await apiService.getEventById(event.id.toString());
-          console.log('✅ [EventForm] Dados do evento recebidos:', apiEvent);
           
           const isoDate = new Date(apiEvent.date);
           const dateForInput = isoDate.toISOString().split('T')[0];
@@ -56,7 +54,6 @@ const EventForm = ({ isOpen, onClose, onSave, event }: EventFormProps) => {
             categoryId: event.category?.id || ''
           });
           
-          console.log('✅ [EventForm] Formulário preenchido com sucesso');
         } catch (error) {
           console.error('❌ [EventForm] Erro ao buscar dados do evento:', error);
           setError('Erro ao carregar dados do evento');
@@ -79,7 +76,6 @@ const EventForm = ({ isOpen, onClose, onSave, event }: EventFormProps) => {
       fetchEventData();
     } else if (!event) {
       // New event, reset form
-      console.log('🆕 [EventForm] Inicializando formulário para novo evento');
       setFormData({
         title: '',
         description: '',
@@ -154,6 +150,7 @@ const EventForm = ({ isOpen, onClose, onSave, event }: EventFormProps) => {
           </h3>
           <button
             onClick={onClose}
+            aria-label="Fechar"
             className="text-ink-soft hover:text-ink"
           >
             <X className="h-6 w-6" />

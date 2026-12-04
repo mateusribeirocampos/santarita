@@ -12,6 +12,8 @@ import eventRoutes from '@/routes/events';
 import newsRoutes from '@/routes/news';
 import categoryRoutes from '@/routes/categories';
 import uploadRoutes from '@/routes/upload';
+import newsletterRoutes from '@/routes/newsletter';
+import { isAllowedOrigin } from '@/utils/origins';
 
 // Import middleware
 import { globalRateLimiter } from '@/middlewares/rateLimiter';
@@ -32,33 +34,17 @@ if (process.env.NODE_ENV === 'production') {
 // Stripe webhook must be registered BEFORE express.json() to receive the raw body
 app.post('/webhook', express.raw({ type: 'application/json' }), stripeController.handleWebhook.bind(stripeController));
 
+// CORS antes do rate limiter, para que o navegador consiga ler o erro 429
+app.use(cors({
+  origin: (origin, callback) => callback(null, !origin || isAllowedOrigin(origin)),
+  credentials: true
+}));
+
 // Global middlewares
 app.use(express.json());
 
 // Rate limiting global - applied to all routes
 app.use(globalRateLimiter);
-
-// CORS Configuration
-const allowedOrigins = [
-  process.env.FRONTEND_URL || 'http://localhost:3000',
-  'http://localhost:3000',
-  'http://localhost:5173',
-  'https://igrejasantaritaourofino.vercel.app',
-  'https://santa-rita-front-git-main-mateusribeirocampos-projects.vercel.app'
-];
-
-app.use(cors({
-  origin: function (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) {
-    if (!origin) return callback(null, true);
-    
-    if (allowedOrigins.indexOf(origin) !== -1) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true
-}));
 
 // Serve static upload files
 // Somente imagens são servidas, e o navegador não pode adivinhar outro tipo
@@ -77,6 +63,7 @@ app.use('/api/events', eventRoutes);
 app.use('/api/news', newsRoutes);
 app.use('/api/categories', categoryRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/newsletter', newsletterRoutes);
 
 // Stripe routes
 app.post('/api/create-checkout-session', stripeController.createCheckoutSession.bind(stripeController));
@@ -95,6 +82,11 @@ app.get('/api/health', (req: Request, res: Response) => {
 // Global error handling middleware
 app.use((error: any, req: Request, res: Response, next: NextFunction) => {
   console.error('Erro não tratado:', error);
+  // Erros do express.json (JSON inválido, corpo grande demais) são do cliente
+  if (error.status >= 400 && error.status < 500) {
+    res.status(error.status).json({ error: 'Requisição inválida' });
+    return;
+  }
   handleError(error, res);
 });
 

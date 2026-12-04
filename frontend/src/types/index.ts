@@ -5,6 +5,7 @@ export interface Event {
   description: string;
   fullDescription?: string;
   date: string;
+  isoDate?: string; // Data original da API, usada no calendário
   time: string;
   location?: string;
   image?: string;

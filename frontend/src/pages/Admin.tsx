@@ -108,7 +108,7 @@ const Admin = () => {
               <User className="h-4 w-4" />
               <span>{user?.email}</span>
               <span className="border border-wine/40 bg-wine-light text-wine px-2 py-1 rounded text-xs font-medium">
-                {user?.role === 'admin' ? 'Administrador' : 'Editor'}
+                {user?.role === 'ADMIN' ? 'Administrador' : 'Editor'}
               </span>
             </div>
             <button

@@ -1,7 +1,6 @@
-import { PrismaClient, Event as PrismaEvent } from '@prisma/client';
+import { Event as PrismaEvent } from '@prisma/client';
+import { prisma } from '@/utils/prisma';
 import { Event, EventCreateInput, EventUpdateInput, EventFilters } from '@/types';
-
-const prisma = new PrismaClient();
 
 export class EventRepository {
   async findAll(filters: EventFilters = {}): Promise<(PrismaEvent & {

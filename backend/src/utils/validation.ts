@@ -1,6 +1,30 @@
 import { ValidationError } from './errors';
 
 export class Validator {
+  // Rejeita campos que não são texto ou são longos demais (ausentes são aceitos)
+  static validateStrings(data: object, limits: Record<string, number>): void {
+    const values = data as Record<string, unknown>;
+    for (const [field, max] of Object.entries(limits)) {
+      const value = values[field];
+      if (value === undefined || value === null) continue;
+      if (typeof value !== 'string') {
+        throw new ValidationError(`${field} must be a string`);
+      }
+      if (value.length > max) {
+        throw new ValidationError(`${field} is too long (maximum ${max} characters)`);
+      }
+    }
+  }
+
+  static validateBooleans(data: object, fields: string[]): void {
+    const values = data as Record<string, unknown>;
+    for (const field of fields) {
+      if (values[field] !== undefined && typeof values[field] !== 'boolean') {
+        throw new ValidationError(`${field} must be true or false`);
+      }
+    }
+  }
+
   static isEmail(email: string): boolean {
     // Input length limit to prevent DoS attacks
     if (!email || email.length > 254) {

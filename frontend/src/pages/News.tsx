@@ -2,6 +2,7 @@ import { Newspaper, Bell, Search, Loader2, AlertCircle, RefreshCw } from 'lucide
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useNews } from '../hooks/useNews';
+import Newsletter from '../components/Newsletter';
 import { getSafeImageUrlWithFallback } from '../utils/imageUtils';
 
 const News = () => {
@@ -133,6 +134,7 @@ const News = () => {
               {news.slice(1).map((item) => (
                 <div key={item.id} className="border border-line overflow-hidden">
                   <img
+                    loading="lazy"
                     src={getSafeImageUrlWithFallback(item.image, '/assets/semanaSanta.jpg')}
                     alt={item.title}
                     className="w-full h-48 object-cover"
@@ -178,21 +180,7 @@ const News = () => {
         </div>
       )}
 
-      {/* Newsletter Signup */}
-      <div className="mt-12 bg-parchment-dim border border-line p-8 text-center">
-        <h3 className="font-serif text-2xl font-semibold mb-4 text-ink">Inscreva-se na nossa Newsletter</h3>
-        <p className="text-ink-soft mb-6">Fique atualizado com as últimas notícias e anúncios</p>
-        <div className="max-w-md mx-auto flex gap-4">
-          <input
-            type="email"
-            placeholder="Digite seu email"
-            className="flex-1 px-4 py-2 border border-line focus:ring-1 focus:ring-wine focus:border-wine outline-none bg-parchment"
-          />
-          <button className="border border-ink text-ink px-6 py-2 hover:bg-ink hover:text-parchment transition-colors">
-            Inscreva-se
-          </button>
-        </div>
-      </div>
+      <Newsletter />
     </div>
   );
 };

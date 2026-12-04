@@ -9,6 +9,16 @@ import { NotFoundError, ValidationError } from '@/utils/errors';
 import { Validator } from '@/utils/validation';
 import { transformImageUrls, transformImageUrlsArray } from '@/utils/imageUtils';
 
+const EVENT_LIMITS = {
+  title: 300, description: 5000, fullDescription: 50000, time: 5,
+  location: 300, image: 2000, type: 50, categoryId: 50
+};
+
+const validateEventTypes = (data: object): void => {
+  Validator.validateStrings(data, EVENT_LIMITS);
+  Validator.validateBooleans(data, ['isActive']);
+};
+
 type EventWithRelations = Awaited<ReturnType<typeof eventRepository.findById>>;
 
 export class EventService {
@@ -50,6 +60,7 @@ export class EventService {
       const { title, description, fullDescription, date, time, location, image, type, categoryId } = eventData;
 
       // Validations
+      validateEventTypes(eventData);
       Validator.validateRequired({ title, description, date, time, categoryId });
       Validator.validateUUID(categoryId, 'categoryId');
       Validator.validateUUID(authorId, 'authorId');
@@ -96,6 +107,8 @@ export class EventService {
       if (!existingEvent) {
         throw new NotFoundError('Evento');
       }
+
+      validateEventTypes(eventData);
 
       const updateData: any = {};
       

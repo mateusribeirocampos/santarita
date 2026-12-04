@@ -1,14 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { apiService, ApiEvent } from '../services/api';
 import { Event, UseEventsReturn } from '../types';
 
 // Função para converter ApiEvent para Event
 const transformApiEvent = (apiEvent: ApiEvent): Event => {
-  console.log('🔄 [transformApiEvent] Transformando:', apiEvent);
   const transformed = {
     id: apiEvent.id,
     title: apiEvent.title,
     description: apiEvent.description,
+    isoDate: apiEvent.date,
     fullDescription: apiEvent.fullDescription,
     date: new Date(apiEvent.date).toLocaleDateString('pt-BR', {
       day: '2-digit',
@@ -21,7 +21,6 @@ const transformApiEvent = (apiEvent: ApiEvent): Event => {
     type: apiEvent.type,
     category: apiEvent.category
   };
-  console.log('✅ [transformApiEvent] Resultado:', transformed);
   return transformed;
 };
 
@@ -34,21 +33,18 @@ export function useEvents(params?: {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchEvents = async () => {
-    console.log('🔍 [useEvents] Iniciando fetchEvents com params:', params);
-    try {
+  const { category, type, active } = params ?? {};
+
+  const fetchEvents = useCallback(async () => {
+        try {
       setLoading(true);
       setError(null);
       
-      console.log('📡 [useEvents] Chamando apiService.getEvents...');
-      const apiEvents = await apiService.getEvents(params);
-      console.log('✅ [useEvents] Resposta da API recebida:', apiEvents);
+      const apiEvents = await apiService.getEvents({ category, type, active });
       
       const transformedEvents = apiEvents.map(transformApiEvent);
-      console.log('🔄 [useEvents] Dados transformados:', transformedEvents);
       
       setEvents(transformedEvents);
-      console.log('✅ [useEvents] Estado atualizado com sucesso');
     } catch (err) {
       console.error('❌ [useEvents] Erro ao carregar eventos:', err);
       console.error('❌ [useEvents] Detalhes do erro:', {
@@ -59,13 +55,12 @@ export function useEvents(params?: {
       setEvents([]);
     } finally {
       setLoading(false);
-      console.log('🏁 [useEvents] fetchEvents finalizado');
     }
-  };
+  }, [category, type, active]);
 
   useEffect(() => {
     fetchEvents();
-  }, [params?.category, params?.type, params?.active]);
+  }, [fetchEvents]);
 
   return {
     events,

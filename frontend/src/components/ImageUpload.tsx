@@ -61,10 +61,6 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
 
       // Obter headers de autenticação
       const authHeaders = authService.getAuthHeaders();
-      console.log('🔍 [ImageUpload] Headers de autenticação:', authHeaders);
-      console.log('🔍 [ImageUpload] URL da API:', `${import.meta.env.VITE_API_URL}/api/upload/image`);
-      console.log('🔍 [ImageUpload] Token disponível:', !!authService.getToken());
-      console.log('🔍 [ImageUpload] Usuário logado:', authService.isAuthenticated());
       
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/upload/image`, {
         method: 'POST',
@@ -75,7 +71,6 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
         credentials: 'include'
       });
 
-      console.log('🔍 [ImageUpload] Status da resposta:', response.status);
       
       if (!response.ok) {
         const errorText = await response.text();

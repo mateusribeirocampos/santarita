@@ -1,7 +1,6 @@
-import { PrismaClient, User as PrismaUser } from '@prisma/client';
+import { User as PrismaUser } from '@prisma/client';
+import { prisma } from '@/utils/prisma';
 import { User, UserCreateInput } from '@/types';
-
-const prisma = new PrismaClient();
 
 export class UserRepository {
   async findByEmail(email: string): Promise<PrismaUser | null> {

@@ -92,6 +92,10 @@ export class AuthService {
 
       // Validate input
       Validator.validateRequired({ name, email, password });
+      Validator.validateStrings(userData, { name: 100, email: 254, password: 72 });
+      if (role !== 'ADMIN' && role !== 'EDITOR') {
+        throw new ValidationError('role must be ADMIN or EDITOR');
+      }
       Validator.validateEmail(email);
       
       if (!password) {

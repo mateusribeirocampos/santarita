@@ -1,10 +1,8 @@
 import { Request, Response } from 'express';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '@/utils/prisma';
 import { handleError, ValidationError, ConflictError } from '@/utils/errors';
 import { successResponse, createdResponse } from '@/utils/response';
 import { Validator } from '@/utils/validation';
-
-const prisma = new PrismaClient();
 
 export class CategoryController {
   async getAllCategories(req: Request, res: Response): Promise<void> {
@@ -42,6 +40,7 @@ export class CategoryController {
 
       // Validations
       Validator.validateRequired({ name, type });
+      Validator.validateStrings(req.body, { name: 100, description: 500 });
 
       const validTypes = ['EVENT', 'NEWS'];
       if (!validTypes.includes(type)) {

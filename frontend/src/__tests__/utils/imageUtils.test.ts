@@ -11,12 +11,12 @@ describe('imageUtils', () => {
       expect(getSafeImageUrl('')).toBe('');
       expect(getSafeImageUrl(null)).toBe('');
       expect(getSafeImageUrl(undefined)).toBe('');
-      expect(getSafeImageUrl(123 as any)).toBe('');
+      expect(getSafeImageUrl(123 as unknown as string)).toBe('');
     });
 
     it('should allow safe relative paths', () => {
       expect(getSafeImageUrl('/uploads/image-123.jpg')).toBe('/uploads/image-123.jpg');
-      expect(getSafeImageUrl('/assets/igreja.png')).toBe('/assets/igreja.png');
+      expect(getSafeImageUrl('/assets/igreja.webp')).toBe('/assets/igreja.webp');
       expect(getSafeImageUrl('/assets/subfolder/image.webp')).toBe('/assets/subfolder/image.webp');
     });
 
@@ -58,8 +58,8 @@ describe('imageUtils', () => {
 
     it('should return default fallback when invalid', () => {
       // When URL is invalid, returns the default fallback
-      expect(getSafeImageUrlWithFallback('javascript:alert(1)')).toBe('/assets/igreja.png');
-      expect(getSafeImageUrlWithFallback(null)).toBe('/assets/igreja.png');
+      expect(getSafeImageUrlWithFallback('javascript:alert(1)')).toBe('/assets/igreja.webp');
+      expect(getSafeImageUrlWithFallback(null)).toBe('/assets/igreja.webp');
     });
 
     it('should use custom fallback when provided', () => {
